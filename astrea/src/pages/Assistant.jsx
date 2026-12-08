@@ -12,6 +12,7 @@ export default function Assistant({ data, param }) {
   const [question, setQuestion] = useState('');
   const [thread, setThread] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const end = useRef(null);
   useEffect(() => { if (thread.length || busy) end.current?.scrollIntoView({ behavior: 'smooth' }); }, [thread, busy]);
 
@@ -19,13 +20,15 @@ export default function Assistant({ data, param }) {
     const q = value.trim();
     if (!q || busy) return;
     setBusy(true);
+    setError('');
     setQuestion('');
     try {
       const { answer } = await api('assistant', 'POST', { question: q, case_id: caseId });
       setThread((t) => [...t, { q, answer, caseId }]);
-    } catch (error) {
+    } catch (err) {
       setQuestion(q);
-      toast(error.message, true);
+      setError(err.message);
+      toast(err.message, true);
     }
     setBusy(false);
   }
@@ -34,7 +37,7 @@ export default function Assistant({ data, param }) {
   return (
     <div className="chat">
       <header className="head">
-        <div><h1>Research desk</h1><p>Each question is answered on its own. The question and selected case go to Google's Gemini Api.</p></div>
+        <div><h1>Research desk</h1><p>Each question is answered on its own. The question and selected case go to Google's Gemini API.</p></div>
         <Field label="Case context" value={caseId} onChange={(e) => setCaseId(e.target.value)} options={[['', 'No case selected'], ...data.cases.map((c) => [c.id, `${c.id} · ${c.title}`])]} />
       </header>
       <div className="messages" aria-live="polite">
@@ -53,6 +56,7 @@ export default function Assistant({ data, param }) {
         {busy && <p className="typing"><Star /> Preparing a draft…</p>}
         <div ref={end} />
       </div>
+      {error && <p className="banner" role="alert">{error}</p>}
       <form className="composer" onSubmit={(e) => { e.preventDefault(); send(question); }}>
         <textarea rows="2" value={question} maxLength="6000" aria-label="Your question" placeholder="Ask for a summary, checklist or draft"
           onChange={(e) => setQuestion(e.target.value)}

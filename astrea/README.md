@@ -15,7 +15,7 @@ Node may print an "experimental" warning for SQLite; the app still runs.
 Terminal 1: `npm start`   Terminal 2: `npm run dev`
 
 ## AI research desk
-Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, restart the server.
+Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, restart the server.
 
 ## Data
 Everything is stored in `data/astrea.db`. To back up, stop the server and copy the `data` folder.
