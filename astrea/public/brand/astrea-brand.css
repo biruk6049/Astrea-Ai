@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;600&family=Martian+Mono:wght@400&display=swap');
+
+:root {
+  --astrea-ink: #0B1330;
+  --astrea-navy: #17245C;
+  --astrea-lime: #C8F560;
+  --astrea-cobalt: #2F48C9;
+  --astrea-paper: #F4F6FB;
+  --astrea-slate: #4A556F;
+
+  --astrea-font-display: 'Familjen Grotesk', sans-serif;
+  --astrea-font-body: 'Instrument Sans', sans-serif;
+  --astrea-font-mono: 'Martian Mono', monospace;
+}

@@ -1,0 +1,5 @@
+.env
+accounts.local.json
+data/
+node_modules
+dist

@@ -1,0 +1,27 @@
+{
+  "name": "astrea-court-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/martian-mono": "^5.3.1",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  },
+  "version": "2.0.0"
+}
