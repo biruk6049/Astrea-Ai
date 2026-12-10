@@ -33,7 +33,7 @@ export default function App() {
   const themeProps = { theme, toggle };
   if (!route) return <Landing user={user} {...themeProps} />;
   if (route === 'signin' || route === 'signup' || !user) {
-    return <Auth key={route} mode={route === 'signup' ? 'signup' : 'signin'} firstRun={session.firstRun} onDone={signedIn} {...themeProps} />;
+    return <Auth key={route} mode={route === 'signup' ? 'signup' : 'signin'} firstRun={session.firstRun} offline={Boolean(session.offline)} onDone={signedIn} {...themeProps} />;
   }
   if (user.role === 'Pending') {
     return (

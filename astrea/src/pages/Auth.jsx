@@ -4,7 +4,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { api } from '../api.js';
 import { Field, Logo, Mark, ThemeToggle, formValues } from '../ui.jsx';
 
-export default function Auth({ mode, firstRun, onDone, theme, toggle }) {
+export default function Auth({ mode, firstRun, offline, onDone, theme, toggle }) {
   const creating = mode === 'signup';
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -34,6 +34,7 @@ export default function Auth({ mode, firstRun, onDone, theme, toggle }) {
         <div className="auth-theme"><ThemeToggle theme={theme} toggle={toggle} /></div>
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h1>{creating ? 'Create your account' : 'Welcome back'}</h1>
+          {offline && <p className="error" role="alert">Cannot reach the Astrea backend server. Start it with <code>npm start</code> or <code>npm run dev</code> inside <code>astrea/</code>.</p>}
           {creating && <p className="muted">{firstRun ? 'This first account will be the administrator.' : 'An administrator will approve your access.'}</p>}
           {creating && <Field label="Full name" name="name" required maxLength="80" autoComplete="name" />}
           <Field label="Email" name="email" type="email" required autoComplete="email" />

@@ -17,10 +17,11 @@ const host = process.env.HOST || '127.0.0.1';
 
 function checkOrigin(req) {
   const { origin, host: requestHost = '' } = req.headers;
-  const allowed = process.env.APP_ORIGIN
-    ? origin === process.env.APP_ORIGIN
-    : origin === 'http://' + requestHost && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(requestHost);
-  if (!allowed || req.headers['content-type'] !== 'application/json') throw new HttpError(403, 'Request blocked.');
+  const appOrigin = process.env.APP_ORIGIN?.replace(/\/$/, '');
+  const allowed = appOrigin
+    ? origin === appOrigin
+    : origin === 'http://' + requestHost && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(requestHost);
+  if (!allowed || !req.headers['content-type']?.startsWith('application/json')) throw new HttpError(403, 'Request blocked.');
 }
 
 async function api(req, res, parts) {

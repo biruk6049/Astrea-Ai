@@ -12,7 +12,7 @@ New accounts wait until an administrator gives them a role on the Team page.
 Node may print an "experimental" warning for SQLite; the app still runs.
 
 ## Develop
-Terminal 1: `npm start`   Terminal 2: `npm run dev`
+Run `npm run dev` (starts both the API server and Vite dev server).
 
 ## AI research desk
 Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, restart the server.
